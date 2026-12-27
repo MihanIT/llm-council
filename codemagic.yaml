@@ -4,9 +4,14 @@ workflows:
     instance_type: mac_mini_m2
     max_build_duration: 60
     environment:
-      flutter: 3.29.0 # نسخه جدید Flutter جهت پشتیبانی از Dart 3.14+
+      flutter: stable
       java: 17
+    cache:
+      cache_paths:
+        - ~/.pub-cache
     scripts:
+      - name: Check Flutter and Dart Version
+        script: flutter --version
       - name: Fetch dependencies
         script: flutter pub get
       - name: Build APK
